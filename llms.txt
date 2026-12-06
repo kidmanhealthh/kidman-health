@@ -4,7 +4,7 @@
 
 Key facts:
 - Practitioner: Jake Kidman, Diploma of Remedial Massage and Bachelor of Health Science, with professional indemnity and public liability insurance
-- Service model: mobile, in-home appointments only (no clinic)
+- Service model: mobile, in-home appointments only (no clinic). Remedial massage is hands-on, so it is not delivered remotely by video; "remote" or "mobile" here means the therapist travels to the client.
 - Hours: Monday to Thursday, 8:00am to 6:00pm
 - Funding: remedial massage is on the Support at Home and CHSP service lists. Eligibility, referral and claiming depend on the client's approved plan and registered provider, so clients should confirm with their care partner or provider. Private and self-funded clients are also welcome.
 - Not a diagnostic service: new, severe or unexplained pain should be assessed by a GP
@@ -13,8 +13,11 @@ Key facts:
 ## Main pages
 
 - [Home](https://kidmanhealth.com): Overview, how a home visit works, information for care providers, FAQ, and the enquiry and referral form
+- [In-home remedial massage in Melbourne](https://kidmanhealth.com/in-home-remedial-massage-melbourne.html): What in-home remedial massage involves, who it suits, treatments, suburbs covered, and FAQ
+- [Aged care massage in Melbourne](https://kidmanhealth.com/aged-care-massage-melbourne.html): Aged care massage for Support at Home and CHSP clients, how providers refer, what can be supplied to providers, and FAQ
 - [Services](https://kidmanhealth.com/services.html): In-home remedial massage, deep tissue massage, pain and mobility support, injury and falls recovery, lymphatic drainage, dry cupping, dry needling, and recovery care plans
 - [Conditions we help with](https://kidmanhealth.com/conditions.html): Musculoskeletal pain, osteoarthritis-related muscle stiffness, chronic pain, post-surgical soft tissue restriction, reduced mobility, neurological conditions with secondary musculoskeletal impairment, postural and movement-related muscle dysfunction, plus when to check with a doctor first
+- [Rates](https://kidmanhealth.com/rates.html): Current rates
 
 ## For care providers and referrers
 
