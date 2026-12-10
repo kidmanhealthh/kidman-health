@@ -1,0 +1,20 @@
+name: apply-home-edits
+on:
+  push:
+    branches: [home-page-edits]
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply edits to index.html
+        run: python3 .github/apply_home_edits.py
+      - name: Commit result
+        run: |
+          git config user.name "kidmanhealthh"
+          git config user.email "jake@kidmanhealth.com"
+          git add index.html
+          git commit -m "Home page: title, descriptions, structured data and footer links"
+          git push
