@@ -278,6 +278,7 @@ footer p { color: rgba(255,255,255,0.65); }
 <dt>For</dt><dd id="sFor">Myself</dd>
 <dt>Funding</dt><dd id="sFund">Private / self-funded</dd>
 <dt>Suburb</dt><dd id="sSub">Not entered</dd>
+<dt>Rate</dt><dd id="sRate">Depends on suburb</dd>
 <dt>First choice</dt><dd id="sD1">Not chosen</dd>
 <dt>Second choice</dt><dd id="sD2">None</dd>
 </dl></div>
@@ -341,6 +342,15 @@ var $=function(id){return document.getElementById(id)};
 var SUB='Abbotsford|Alphington|Brunswick|Brunswick East|Brunswick West|Carlton|Carlton North|Clifton Hill|Coburg|Coburg North|Collingwood|Fairfield|Fitzroy|Fitzroy North|Heidelberg|Heidelberg Heights|Heidelberg West|Ivanhoe|Kew|Moonee Ponds|Northcote|Pascoe Vale|Pascoe Vale South|Preston|Reservoir|Richmond|Thornbury|Westgarth|Airport West|Albert Park|Armadale|Balwyn|Broadmeadows|Bundoora|Camberwell|Diamond Creek|Docklands|Doncaster|Eltham|Elwood|Essendon|Essendon North|Essendon West|Flemington|Footscray|Glenroy|Greensborough|Hadfield|Hawthorn|Keilor East|Kensington|Macleod|Maribyrnong|Melbourne CBD|Mill Park|Montmorency|Niddrie|Oak Park|Port Melbourne|Prahran|Rosanna|Seddon|South Melbourne|South Yarra|St Albans|St Kilda|Strathmore|Sunshine North|Templestowe|Tullamarine|Watsonia|Windsor|Yarraville'.split('|');
 var norm=function(s){return s.toLowerCase().replace(/\(.*?\)/g,'').replace(/\s+/g,' ').trim()};
 var KNOWN={};SUB.forEach(function(s){KNOWN[norm(s)]=1});
+function toSet(s){var o={};s.split('|').forEach(function(x){o[norm(x)]=1});return o}
+var Z1=toSet('Abbotsford|Alphington|Brunswick|Brunswick East|Carlton North|Clifton Hill|Coburg|Collingwood|Fairfield|Fitzroy|Fitzroy North|Heidelberg Heights|Heidelberg West|Northcote|Pascoe Vale South|Preston|Reservoir|Thornbury|Westgarth');
+var AMB=toSet('Ivanhoe|Kew|Moonee Ponds|Richmond');
+var PART=toSet('Broadmeadows|Camberwell|Diamond Creek|Doncaster|Essendon|Mill Park|St Albans|Sunshine North|Templestowe|Tullamarine');
+function rate(sub){var k=norm(sub);
+ if(Z1[k])return {short:'$130 (Zone 1)',area:'That suburb is in my regular service area.',msg:'Private rate: $130 per session (Zone 1).'};
+ if(AMB[k])return {short:'$130 or $150',area:'That suburb is in my regular service area.',msg:'Private rate: $130 per session (Zone 1) or $150 (Zone 2), depending on which part of the suburb you are in. I will confirm when I reply.'};
+ if(KNOWN[k])return {short:'$150 (Zone 2)',area:'That suburb is in my regular service area.',msg:'Private rate: $150 per session (Zone 2).'+(PART[k]?' Part of this suburb is further out, so I will confirm the zone for your address.':'')};
+ return {short:'$180 (Zone 3)',area:'Not on my usual list. I travel up to about 25 km from Thornbury and will confirm whether I can reach you.',msg:'Private rate: $180 per session (Zone 3), confirmed once I have your address.'}}
 var dl=$('suburbs');SUB.slice().sort().forEach(function(s){var o=document.createElement('option');o.value=s;dl.appendChild(o)});
 var v=function(id){return ($(id).value||'').trim()};
 var pad=function(n){return String(n).padStart(2,'0')};
@@ -357,7 +367,9 @@ function upd(){
  $('giftWrap').classList.toggle('hidden',f!=='Gift card');
  $('sahNote').classList.toggle('hidden',!(f==='Support at Home'||f==='CHSP'));
  var sub=v('suburb'),m=$('subMsg');
- if(sub){m.classList.remove('hidden');m.textContent=KNOWN[norm(sub)]?'That suburb is in my regular service area.':'Not on my usual list. Send the request and I will confirm whether I can reach you. I travel up to about 25 km from Thornbury.'}else{m.classList.add('hidden')}
+ var priv=(f==='Private / self-funded'),ri=sub?rate(sub):null;
+ if(sub){m.classList.remove('hidden');m.textContent=ri.area+(priv?' '+ri.msg:'')}else{m.classList.add('hidden')}
+ $('sRate').textContent=priv?(ri?ri.short:'Depends on suburb'):(f==='Gift card'?'Paid by gift card':'See rate sheet');
  $('sFor').textContent=other&&v('otherName')?v('otherName'):who();
  $('sFund').textContent=f;
  $('sSub').textContent=sub||'Not entered';
@@ -382,6 +394,7 @@ $('bookForm').addEventListener('submit',function(e){
  'For: '+(who()==='Someone else'?'Someone else ('+v('otherName')+')':'Myself'),
  'Funding: '+v('funding')];
  if(v('funding')==='Gift card')L.push('Gift card code: '+v('giftCode'));
+ if(v('funding')==='Private / self-funded')L.push('Private rate shown: '+rate(v('suburb')).short);
  L.push('Session: '+sess(),'','Address: '+v('addr')+', '+v('suburb'),
  'First choice: '+fmt(v('date1'))+' ('+v('time1')+')');
  if(v('date2'))L.push('Second choice: '+fmt(v('date2'))+' ('+v('time2')+')');
