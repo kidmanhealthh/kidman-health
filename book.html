@@ -225,13 +225,11 @@ footer p { color: rgba(255,255,255,0.65); }
 <div class="fld"><label for="funding">How will the session be funded?</label>
 <select id="funding">
 <option>Private / self-funded</option>
-<option>Gift card</option>
 <option>Support at Home</option>
 <option>CHSP</option>
 </select>
 <div class="note hidden" id="sahNote">Support at Home and CHSP sessions are normally arranged through your provider or care manager. Providers can use the referral form on the <a href="/#contact" style="text-decoration:underline">homepage</a>. You are welcome to request a time here and I will confirm the funding details with you. See the <a href="/rates.html" style="text-decoration:underline">rate sheet</a>.</div>
 </div>
-<div class="fld hidden" id="giftWrap"><label for="giftCode">Gift card code</label><input type="text" id="giftCode" autocomplete="off" placeholder="e.g. KH-XXXX-XXXX"></div>
 <div class="fld"><span class="lbl">Session</span>
 <div class="opts">
 <label class="opt"><input type="radio" name="session" value="Remedial massage, 60 minutes" checked><span>Remedial massage, 60 min</span></label>
@@ -284,7 +282,7 @@ footer p { color: rgba(255,255,255,0.65); }
 </dl></div>
 <div class="card"><h3>What happens next</h3>
 <ol class="steps"><li>Send your request. It opens as an email to me.</li><li>I confirm a time with you by phone or email.</li><li>I come to you. The massage table, towels and creams are all brought to your home.</li></ol>
-<p class="hint" style="margin-top:14px">Giving a session as a present? See <a href="/gift-cards.html" style="text-decoration:underline">gift cards</a>.</p></div>
+</div>
 </aside>
 </div></div></section>
 </main>
@@ -304,7 +302,6 @@ footer p { color: rgba(255,255,255,0.65); }
           <li><a href="/services.html">All services</a></li>
           <li><a href="/rates.html">Rates</a></li>
           <li><a href="/book.html">Book</a></li>
-          <li><a href="/gift-cards.html">Gift cards</a></li>
           <li><a href="/conditions.html">Conditions</a></li>
           <li><a href="/#providers">For Providers</a></li>
           <li><a href="/#faq">FAQ</a></li>
@@ -364,12 +361,11 @@ function upd(){
  var other=who()==='Someone else';
  $('otherWrap').classList.toggle('hidden',!other);
  var f=v('funding');
- $('giftWrap').classList.toggle('hidden',f!=='Gift card');
  $('sahNote').classList.toggle('hidden',!(f==='Support at Home'||f==='CHSP'));
  var sub=v('suburb'),m=$('subMsg');
  var priv=(f==='Private / self-funded'),ri=sub?rate(sub):null;
  if(sub){m.classList.remove('hidden');m.textContent=ri.area+(priv?' '+ri.msg:'')}else{m.classList.add('hidden')}
- $('sRate').textContent=priv?(ri?ri.short:'Depends on suburb'):(f==='Gift card'?'Paid by gift card':'See rate sheet');
+ $('sRate').textContent=priv?(ri?ri.short:'Depends on suburb'):'See rate sheet';
  $('sFor').textContent=other&&v('otherName')?v('otherName'):who();
  $('sFund').textContent=f;
  $('sSub').textContent=sub||'Not entered';
@@ -385,7 +381,6 @@ $('bookForm').addEventListener('submit',function(e){
  var miss=[];
  document.querySelectorAll('[data-req]').forEach(function(w){var id=w.getAttribute('data-req');var bad=!v(id);if(id==='email'&&v(id)&&!/^\S+@\S+\.\S+$/.test(v(id)))bad=true;w.classList.toggle('bad',bad);if(bad)miss.push(w.querySelector('label').textContent)});
  if(who()==='Someone else'&&!v('otherName'))miss.push('Their name');
- if(v('funding')==='Gift card'&&!v('giftCode'))miss.push('Gift card code');
  if(!$('consent').checked)miss.push('Consent to be contacted');
  var er=$('formErr');
  if(miss.length){er.textContent='Please check: '+miss.join(', ')+'.';er.classList.remove('hidden');return}
@@ -393,7 +388,6 @@ $('bookForm').addEventListener('submit',function(e){
  var L=['Booking request','',
  'For: '+(who()==='Someone else'?'Someone else ('+v('otherName')+')':'Myself'),
  'Funding: '+v('funding')];
- if(v('funding')==='Gift card')L.push('Gift card code: '+v('giftCode'));
  if(v('funding')==='Private / self-funded')L.push('Private rate shown: '+rate(v('suburb')).short);
  L.push('Session: '+sess(),'','Address: '+v('addr')+', '+v('suburb'),
  'First choice: '+fmt(v('date1'))+' ('+v('time1')+')');
